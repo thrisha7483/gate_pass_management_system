@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Security Officer - Gate Pass Management{% endblock %}</title>
+
+    <!-- Main Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Officer Workflow CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/officer_workflow.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="portal-layout">
+
+        <!-- Officer Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <span class="brand-icon">🔐</span>
+                <span>Gate Pass System</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="nav-menu">
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('dashboard.security_officer') }}"
+                           class="{% if request.endpoint == 'dashboard.security_officer' %}active{% endif %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('officer.gate_passes') }}"
+                           class="{% if request.endpoint in ['officer.gate_passes', 'officer.add_gate_pass', 'officer.edit_gate_pass'] %}active{% endif %}">
+                            Gate Passes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('officer.requests') }}"
+                           class="{% if request.endpoint in ['officer.requests', 'officer.request_details', 'officer.update_request'] %}active{% endif %}">
+                            Requests
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('officer.processing') }}"
+                           class="{% if request.endpoint == 'officer.processing' %}active{% endif %}">
+                            Processing
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('officer.history') }}"
+                           class="{% if request.endpoint == 'officer.history' %}active{% endif %}">
+                            History
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <!-- Officer Profile -->
+            <div class="user-profile">
+
+                <div class="user-avatar">👤</div>
+
+                <div class="user-details">
+
+                    <strong>
+                        {{ session.get('user_name', 'Officer') }}
+                    </strong>
+
+                    <span>Security Officer</span>
+
+                </div>
+
+            </div>
+
+            <!-- Logout -->
+            <a class="logout-link"
+               href="{{ url_for('auth.logout') }}">
+                Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

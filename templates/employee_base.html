@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Employee - Gate Pass Management{% endblock %}</title>
+
+    <!-- Main Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Employee Dashboard CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/employee_dashboard.css') }}">
+
+    <!-- Employee Workflow CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/employee_workflow.css') }}">
+</head>
+
+<body>
+
+    <div class="portal-layout">
+
+        <!-- Employee Sidebar -->
+        <aside id="employee-sidebar" class="sidebar">
+
+            <div class="sidebar-brand">
+                <span class="brand-icon">🛡️</span>
+                <span>Gate Pass Management</span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav id="employee-nav" class="nav-menu">
+
+                <ul>
+
+                    <li>
+                        <a id="nav-employee-dashboard"
+                           href="{{ url_for('dashboard.employee') }}">
+                            ▦ Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a id="nav-employee-gate-passes"
+                           href="{{ url_for('employee.gate_passes') }}">
+                            🎫 Browse Gate Passes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a id="nav-employee-requests"
+                           href="{{ url_for('employee.requests') }}">
+                            📋 My Requests
+                        </a>
+                    </li>
+
+                    <li>
+                        <a id="nav-employee-history"
+                           href="{{ url_for('employee.history') }}">
+                            ◷ History
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Employee Profile -->
+            <div class="user-profile">
+
+                <div class="user-avatar">👤</div>
+
+                <div class="user-details">
+
+                    <strong id="employee-user-name">
+                        {{ session.get("user_name", "Employee") }}
+                    </strong>
+
+                    <span>Employee</span>
+
+                </div>
+
+                <a id="employee-logout-link"
+                   class="logout-link"
+                   href="{{ url_for('auth.logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</body>
+</html>

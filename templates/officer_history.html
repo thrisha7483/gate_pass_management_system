@@ -1,0 +1,125 @@
+
+{% extends "officer_base.html" %}
+
+{% block content %}
+
+<div id="officer-history-page" class="dashboard-content">
+
+    <h1>Request History</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>View all previously processed gate pass requests.</p>
+
+    <!-- Search and Filter -->
+
+    <div class="filter-section">
+
+        <form method="GET"
+              action="{{ url_for('officer.history') }}"
+              class="search-filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search employee or gate pass..."
+                value="{{ search }}"
+            >
+
+            <select name="status">
+
+                <option value="all"
+                    {% if status_filter == 'all' %}selected{% endif %}>
+                    All Statuses
+                </option>
+
+                <option value="Approved"
+                    {% if status_filter == 'Approved' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="Rejected"
+                    {% if status_filter == 'Rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="Completed"
+                    {% if status_filter == 'Completed' %}selected{% endif %}>
+                    Completed
+                </option>
+
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('officer.history') }}">Clear</a>
+
+        </form>
+
+    </div>
+
+    <!-- History Table -->
+
+    <div class="table-container">
+
+        <h2>Processed Gate Pass Requests</h2>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Employee Name</th>
+                    <th>Gate Pass</th>
+                    <th>Pass Type</th>
+                    <th>Request Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>{{ item.request_id_label }}</td>
+
+                    <td>{{ item.employee_name }}</td>
+
+                    <td>{{ item.gate_pass_name }}</td>
+
+                    <td>{{ item.pass_type }}</td>
+
+                    <td>{{ item.request_date }}</td>
+
+                    <td>{{ item.request_reason }}</td>
+
+                    <td>
+                        <span class="status-badge {{ item.status_class }}">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        No request history found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

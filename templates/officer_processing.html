@@ -1,0 +1,101 @@
+
+{% extends "officer_base.html" %}
+
+{% block content %}
+
+<div id="officer-processing-page" class="dashboard-content">
+
+    <h1>Gate Pass Processing</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>Manage approved gate pass requests and mark them as completed.</p>
+
+    <!-- Processing Table -->
+
+    <div class="table-container">
+
+        <h2>Approved Requests</h2>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Employee Name</th>
+                    <th>Gate Pass</th>
+                    <th>Pass Type</th>
+                    <th>Validity</th>
+                    <th>Request Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in requests %}
+
+                <tr>
+
+                    <td>REQ-{{ "%03d"|format(item.request_id) }}</td>
+
+                    <td>{{ item.employee_name }}</td>
+
+                    <td>{{ item.gate_pass_name }}</td>
+
+                    <td>{{ item.pass_type }}</td>
+
+                    <td>{{ item.validity_hours }} hours</td>
+
+                    <td>{{ item.request_date }}</td>
+
+                    <td>{{ item.request_reason }}</td>
+
+                    <td>
+                        <span class="status-badge approved">
+                            Approved
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'officer.complete_request',
+                                request_id=item.request_id
+                            ) }}"
+                            onsubmit="return confirm('Are you sure you want to mark this request as completed?');"
+                        >
+
+                            <button type="submit" class="btn btn-success">
+                                Complete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9" style="text-align:center;">
+                        No approved requests available for processing.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

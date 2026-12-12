@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gate Pass Management - Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div id="login-card" class="login-card">
+
+            <!-- Shield Logo -->
+            <div class="logo-box" role="img" aria-label="Shield">
+                🛡️
+            </div>
+
+            <!-- Page Heading -->
+            <h1 class="login-title">
+                Gate Pass Management
+            </h1>
+
+            <p class="login-subtitle">
+                Login to access your dashboard
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Login Form -->
+            <form id="login-form"
+                  method="POST"
+                  action="{{ url_for('auth.login') }}"
+                  novalidate>
+
+                <!-- Email Field -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                    >
+
+                </div>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    id="login-submit-btn"
+                    class="btn-login">
+                    Login
+                </button>
+
+            </form>
+
+            <!-- Registration Link -->
+            <div class="login-footer">
+
+                Don't have an account?
+
+                <a
+                    id="register-link"
+                    href="{{ url_for('auth.register') }}">
+                    Register here
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

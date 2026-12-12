@@ -1,0 +1,131 @@
+
+{% extends "employee_base.html" %}
+
+{% block content %}
+
+<div id="employee-history-page" class="dashboard-content">
+
+    <h1>Request History</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>View your previously processed gate pass requests.</p>
+
+    <!-- Search and Filter Section -->
+
+    <div class="filter-section">
+
+        <form method="GET"
+              action="{{ url_for('employee.history') }}"
+              class="search-filter-form">
+
+            <!-- Search Input -->
+            <input
+                type="text"
+                name="search"
+                placeholder="Search gate pass or reason..."
+                value="{{ search }}"
+            >
+
+            <!-- Status Filter -->
+            <select name="status">
+
+                <option value="all"
+                    {% if status_filter == 'all' %}selected{% endif %}>
+                    All Statuses
+                </option>
+
+                <option value="Approved"
+                    {% if status_filter == 'Approved' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="Rejected"
+                    {% if status_filter == 'Rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="Completed"
+                    {% if status_filter == 'Completed' %}selected{% endif %}>
+                    Completed
+                </option>
+
+            </select>
+
+            <!-- Search Button -->
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+            <!-- Clear Button -->
+            <a href="{{ url_for('employee.history') }}"
+               class="clear-btn">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+    <!-- History Table -->
+
+    <div class="table-container">
+
+        <h2>Processed Requests</h2>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Gate Pass</th>
+                    <th>Pass Type</th>
+                    <th>Request Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+
+                    <td>{{ item.request_id }}</td>
+
+                    <td>{{ item.gate_pass_name }}</td>
+
+                    <td>{{ item.pass_type }}</td>
+
+                    <td>{{ item.request_date }}</td>
+
+                    <td>{{ item.request_reason }}</td>
+
+                    <td>
+                        <span class="status-badge {{ item.status_class }}">
+                            {{ item.status_label }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" style="text-align: center;">
+                        No processed request history found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

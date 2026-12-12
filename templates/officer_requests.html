@@ -1,0 +1,142 @@
+{% extends "officer_base.html" %}
+
+{% block content %}
+
+<div class="dashboard-content" id="officer-requests-page">
+
+    <h1>Employee Gate Pass Requests</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>Review and manage gate pass requests submitted by employees.</p>
+
+    <!-- Search and Filter -->
+    <div class="filter-section">
+
+        <form method="GET"
+              action="{{ url_for('officer.requests') }}"
+              class="search-filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search employee or gate pass..."
+                value="{{ search }}"
+            >
+
+            <select name="status">
+                <option value="all"
+                    {% if status_filter == 'all' %}selected{% endif %}>
+                    All Statuses
+                </option>
+
+                <option value="Pending"
+                    {% if status_filter == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="Under Review"
+                    {% if status_filter == 'Under Review' %}selected{% endif %}>
+                    Under Review
+                </option>
+
+                <option value="Approved"
+                    {% if status_filter == 'Approved' %}selected{% endif %}>
+                    Approved
+                </option>
+
+                <option value="Rejected"
+                    {% if status_filter == 'Rejected' %}selected{% endif %}>
+                    Rejected
+                </option>
+
+                <option value="Completed"
+                    {% if status_filter == 'Completed' %}selected{% endif %}>
+                    Completed
+                </option>
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a href="{{ url_for('officer.requests') }}">Clear</a>
+
+        </form>
+
+    </div>
+
+    <!-- Requests Table -->
+    <div class="table-container">
+
+        <h2>Submitted Requests</h2>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Employee Name</th>
+                    <th>Gate Pass</th>
+                    <th>Pass Type</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in requests %}
+
+                <tr>
+
+                    <td>REQ-{{ "%03d"|format(item.request_id) }}</td>
+
+                    <td>{{ item.employee_name }}</td>
+
+                    <td>{{ item.gate_pass_name }}</td>
+
+                    <td>{{ item.pass_type }}</td>
+
+                    <td>
+                        {{ item.request_date.strftime('%Y-%m-%d')
+                           if item.request_date else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status-badge
+                            {{ item.status|lower|replace(' ', '-') }}">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a class="btn-primary"
+                           href="{{ url_for(
+                               'officer.request_details',
+                               request_id=item.request_id
+                           ) }}">
+                            View Details
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        No gate pass requests found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

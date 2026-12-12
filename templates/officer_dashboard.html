@@ -1,0 +1,123 @@
+{% extends "officer_base.html" %}
+
+{% block title %}Security Officer Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/officer_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div id="officer-dashboard-page" class="officer-dashboard">
+
+    <header>
+        <h1 id="officer-dashboard-title">
+            Security Officer Dashboard
+        </h1>
+
+        <p id="officer-dashboard-subtitle">
+            Overview of gate pass requests and definitions
+        </p>
+    </header>
+
+    <section id="stats-grid" class="stats-grid">
+
+        <article id="stat-total-gate-passes" class="stat-card">
+            <h2>Total Gate Passes</h2>
+            <p id="total-gate-passes-value" class="stat-value">
+                {{ stats.total_gate_passes }}
+            </p>
+            <p class="stat-helper">All gate pass records</p>
+        </article>
+
+        <article id="stat-available-gate-passes" class="stat-card">
+            <h2>Available Gate Passes</h2>
+            <p id="available-gate-passes-value" class="stat-value">
+                {{ stats.available_gate_passes }}
+            </p>
+            <p class="stat-helper">Active and requestable</p>
+        </article>
+
+        <article id="stat-pending-requests" class="stat-card">
+            <h2>Pending Requests</h2>
+            <p id="pending-requests-value" class="stat-value">
+                {{ stats.pending_requests }}
+            </p>
+            <p class="stat-helper">Awaiting decision</p>
+        </article>
+
+        <article id="stat-active-requests" class="stat-card">
+            <h2>Active Requests</h2>
+            <p id="active-requests-value" class="stat-value">
+                {{ stats.active_requests }}
+            </p>
+            <p class="stat-helper">In progress</p>
+        </article>
+
+    </section>
+
+    <section id="gate-pass-request-overview"
+             class="activity-overview">
+
+        <h2 id="gate-pass-request-overview-title">
+            Gate Pass Request and Issuance Overview
+        </h2>
+
+        <div class="table-container">
+
+            <table id="recent-gate-pass-requests-table"
+                   class="recent-requests-table">
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Gate Pass Name</th>
+                        <th>Employee</th>
+                        <th>Request Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% if recent_requests %}
+
+                        {% for request in recent_requests %}
+
+                        <tr>
+                            <td>{{ request.request_id }}</td>
+                            <td>{{ request.gate_pass_name }}</td>
+                            <td>{{ request.employee_name }}</td>
+                            <td>{{ request.request_date }}</td>
+
+                            <td>
+                                <span class="status-badge status-{{ request.status_class }}">
+                                    {{ request.status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr id="officer-dashboard-empty-row">
+                            <td colspan="5">
+                                No recent gate pass requests.
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

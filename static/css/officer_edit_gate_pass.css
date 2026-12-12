@@ -1,0 +1,160 @@
+.edit-gate-pass-page {
+    padding: 25px;
+    width: 100%;
+}
+
+.edit-gate-pass-page .page-header {
+    margin-bottom: 25px;
+}
+
+.edit-gate-pass-page .page-header h1 {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.edit-gate-pass-page .page-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.edit-gate-pass-page .form-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 750px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.edit-gate-pass-page .form-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.edit-gate-pass-page .form-card > p {
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.edit-gate-pass-page .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.edit-gate-pass-page .form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.edit-gate-pass-page .form-group input,
+.edit-gate-pass-page .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.edit-gate-pass-page .form-group input:focus,
+.edit-gate-pass-page .form-group select:focus {
+    border-color: #2563eb;
+}
+
+.edit-gate-pass-page .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-gate-pass-page .btn-submit,
+.edit-gate-pass-page .btn-cancel {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-gate-pass-page .btn-submit {
+    background: #2563eb;
+    color: white;
+}
+
+.edit-gate-pass-page .btn-submit:hover {
+    background: #1d4ed8;
+}
+
+.edit-gate-pass-page .btn-cancel {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.edit-gate-pass-page .btn-cancel:hover {
+    background: #d1d5db;
+}
+
+.message.error {
+    color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .edit-gate-pass-page {
+        padding: 15px;
+    }
+
+    .edit-gate-pass-page .form-card {
+        padding: 20px;
+    }
+
+    .edit-gate-pass-page .form-actions {
+        flex-direction: column;
+    }
+}
+/* Search and Filter Alignment */
+
+.search-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Clear Button */
+
+.clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.clear-btn:hover {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .search-filter-form {
+        flex-wrap: wrap;
+    }
+
+    .search-filter-form input {
+        flex: 1 1 100%;
+    }
+}

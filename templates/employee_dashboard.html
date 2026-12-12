@@ -1,0 +1,113 @@
+{% extends "employee_base.html" %}
+
+{% block title %}Employee Dashboard{% endblock %}
+
+{% block content %}
+
+<div id="employee-dashboard-page" class="employee-dashboard">
+
+    <h1 id="employee-dashboard-title">Employee Dashboard</h1>
+
+    <p id="employee-dashboard-subtitle">
+        Welcome back, {{ name }}!
+    </p>
+
+    <!-- Dashboard Statistics -->
+    <div id="employee-stats-grid" class="stats-grid">
+
+        <div id="stat-total-requests" class="stat-card">
+            <h3>Total Requests</h3>
+            <p id="total-requests-value" class="stat-value">
+                {{ stats.total_requests }}
+            </p>
+            <p class="stat-helper">All time</p>
+        </div>
+
+        <div id="stat-approved-requests" class="stat-card">
+            <h3>Approved Requests</h3>
+            <p id="approved-requests-value" class="stat-value">
+                {{ stats.approved_requests }}
+            </p>
+            <p class="stat-helper">Awaiting issuance</p>
+        </div>
+
+        <div id="stat-completed-requests" class="stat-card">
+            <h3>Completed Requests</h3>
+            <p id="completed-requests-value" class="stat-value">
+                {{ stats.completed_requests }}
+            </p>
+            <p class="stat-helper">Gate passes issued</p>
+        </div>
+
+        <div id="stat-active-requests" class="stat-card">
+            <h3>Active Requests</h3>
+            <p id="active-requests-value" class="stat-value">
+                {{ stats.active_requests }}
+            </p>
+            <p class="stat-helper">In progress</p>
+        </div>
+
+    </div>
+
+    <!-- Current Request Status -->
+    <section
+        id="gate-pass-request-status-section"
+        class="request-status-overview"
+    >
+
+        <h2 id="gate-pass-request-status-title">
+            Current Gate Pass Request Status
+        </h2>
+
+        <div class="table-responsive">
+
+            <table
+                id="employee-gate-pass-requests-table"
+                class="employee-requests-table"
+            >
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Gate Pass Name</th>
+                        <th>Request Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for request in current_requests %}
+
+                    <tr>
+                        <td>{{ request.request_id }}</td>
+                        <td>{{ request.gate_pass_name }}</td>
+                        <td>{{ request.request_date }}</td>
+                        <td>
+                            <span class="status-badge status-{{ request.status_class }}">
+                                {{ request.status_label }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr id="employee-dashboard-empty-row">
+                        <td colspan="4">
+                            No gate pass requests yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,335 @@
+{% extends "officer_base.html" %}
+
+{% block title %}Gate Passes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/officer_gate_passes.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div id="officer-gate-passes-page" class="gate-passes-page">
+
+    <header class="gate-passes-header">
+        <div>
+            <h1 id="gate-passes-page-title">Gate Passes</h1>
+            <p id="gate-passes-page-subtitle">
+                Manage gate pass definitions
+            </p>
+        </div>
+
+        <a href="{{ url_for('officer.add_gate_pass') }}"
+           id="add-gate-pass-btn"
+           class="btn-add-gate-pass">
+            + Add Gate Pass
+        </a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Search and Filters -->
+    <section class="gate-passes-filters">
+
+        <form id="gate-passes-filter-form"
+              method="GET"
+              action="{{ url_for('officer.gate_passes') }}">
+
+            <div class="filter-group search-group">
+                <label for="gate-pass-search">Search</label>
+
+                <input type="text"
+                       id="gate-pass-search"
+                       name="search"
+                       placeholder="Search by pass name or type"
+                       value="{{ search }}">
+            </div>
+
+            <div class="filter-group">
+                <label for="gate-pass-type-filter">Pass Type</label>
+
+                <select id="gate-pass-type-filter"
+                        name="pass_type"
+                        onchange="this.form.submit()">
+
+                    <option value="all"
+                        {% if type_filter == 'all' %}selected{% endif %}>
+                        All Types
+                    </option>
+
+                    {% for pass_type in [
+                        'Temporary',
+                        'Permanent',
+                        'Visitor Escort',
+                        'Material',
+                        'Other'
+                    ] %}
+                        <option value="{{ pass_type }}"
+                            {% if type_filter == pass_type %}selected{% endif %}>
+                            {{ pass_type }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="gate-pass-status-filter">Status</label>
+
+                <select id="gate-pass-status-filter"
+                        name="status"
+                        onchange="this.form.submit()">
+
+                    <option value="all"
+                        {% if status_filter == 'all' %}selected{% endif %}>
+                        All Status
+                    </option>
+
+                    <option value="Active"
+                        {% if status_filter == 'Active' %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="Inactive"
+                        {% if status_filter == 'Inactive' %}selected{% endif %}>
+                        Inactive
+                    </option>
+
+                </select>
+            </div>
+
+            <button type="submit"
+                    id="apply-gate-pass-filters-btn"
+                    class="btn-apply">
+                Apply
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Gate Passes Table -->
+    <section id="gate-passes-table-section"
+             class="gate-passes-table-section">
+
+        <div class="table-responsive">
+
+            <table id="gate-passes-table"
+                   class="gate-passes-table">
+
+                <thead>
+                    <tr>
+                        <th>Pass ID</th>
+                        <th>Pass Name</th>
+                        <th>Pass Type</th>
+                        <th>Validity Hours</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for gate_pass in gate_passes %}
+
+                    <tr id="gate-pass-row-{{ gate_pass.id }}">
+
+                        <td>GP-{{ "%03d"|format(gate_pass.id) }}</td>
+
+                        <td>{{ gate_pass.pass_name }}</td>
+
+                        <td>{{ gate_pass.pass_type }}</td>
+
+                        <td>{{ gate_pass.validity_hours }} hours</td>
+
+                        <td>
+                            {% if gate_pass.status == 'Active' %}
+                                <span class="status-badge status-active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="status-badge status-inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <!-- Edit Button -->
+                            <a href="{{ url_for('officer.edit_gate_pass', gate_pass_id=gate_pass.id) }}"
+                               id="edit-gate-pass-{{ gate_pass.id }}-btn"
+                               class="btn-action btn-edit"
+                               title="Edit Gate Pass">
+                                ✏
+                            </a>
+
+                            <!-- Delete Button -->
+                            <button type="button"
+                                    id="delete-gate-pass-{{ gate_pass.id }}-btn"
+                                    class="btn-action btn-delete delete-gate-pass-trigger"
+                                    data-delete-url="{{ url_for('officer.delete_gate_pass', gate_pass_id=gate_pass.id) }}"
+                                    data-pass-name="{{ gate_pass.pass_name }}"
+                                    title="Delete Gate Pass">
+                                🗑
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr id="gate-passes-empty-row">
+                        <td colspan="6">
+                            No gate passes found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div id="delete-modal-overlay"
+     class="delete-modal-overlay is-hidden">
+
+    <div id="delete-modal"
+         class="delete-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="delete-modal-title">
+
+        <h2 id="delete-modal-title">
+            Delete Gate Pass
+        </h2>
+
+        <p id="delete-modal-message">
+            Are you sure you want to delete this gate pass?
+        </p>
+
+        <div class="delete-modal-actions">
+
+            <button type="button"
+                    id="delete-modal-cancel-btn"
+                    class="btn-modal-cancel">
+                Cancel
+            </button>
+
+            <form id="confirm-delete-gate-pass-form"
+                  method="POST"
+                  action="">
+
+                <button type="submit"
+                        id="confirm-delete-btn"
+                        class="btn-modal-delete">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE MODAL JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const overlay = document.getElementById("delete-modal-overlay");
+
+    const modalMessage = document.getElementById("delete-modal-message");
+
+    const cancelButton = document.getElementById("delete-modal-cancel-btn");
+
+    const deleteForm = document.getElementById("confirm-delete-gate-pass-form");
+
+    const deleteButtons = document.querySelectorAll(
+        ".delete-gate-pass-trigger"
+    );
+
+
+    // Open delete confirmation modal
+
+    deleteButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const passName = button.dataset.passName;
+
+            const deleteUrl = button.dataset.deleteUrl;
+
+            modalMessage.textContent =
+                "Are you sure you want to delete " + passName + "?";
+
+            deleteForm.action = deleteUrl;
+
+            overlay.classList.remove("is-hidden");
+
+        });
+
+    });
+
+
+    // Close modal using Cancel button
+
+    cancelButton.addEventListener("click", function () {
+
+        overlay.classList.add("is-hidden");
+
+    });
+
+
+    // Close modal by clicking outside
+
+    overlay.addEventListener("click", function (event) {
+
+        if (event.target === overlay) {
+
+            overlay.classList.add("is-hidden");
+
+        }
+
+    });
+
+
+    // Close modal using Escape key
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            overlay.classList.add("is-hidden");
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,139 @@
+
+{% extends "employee_base.html" %}
+
+{% block title %}Browse Gate Passes{% endblock %}
+
+{% block content %}
+
+<div id="employee-gate-passes-page" class="employee-dashboard">
+
+    <h1>Browse Gate Passes</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>Choose an available gate pass and submit your request.</p>
+
+    <!-- Search and Filter -->
+
+    <section class="gate-pass-search-section">
+
+        <form method="GET"
+              action="{{ url_for('employee.gate_passes') }}"
+              class="gate-pass-search-form">
+
+            <!-- Search Input -->
+            <input
+                type="text"
+                name="search"
+                placeholder="Search gate pass..."
+                value="{{ search }}"
+            >
+
+            <!-- Pass Type Filter -->
+            <select name="type">
+
+                <option value="all"
+                    {% if type_filter == 'all' %}selected{% endif %}>
+                    All Pass Types
+                </option>
+
+                <option value="Temporary"
+                    {% if type_filter == 'Temporary' %}selected{% endif %}>
+                    Temporary
+                </option>
+
+                <option value="Permanent"
+                    {% if type_filter == 'Permanent' %}selected{% endif %}>
+                    Permanent
+                </option>
+
+                <option value="Visitor Escort"
+                    {% if type_filter == 'Visitor Escort' %}selected{% endif %}>
+                    Visitor Escort
+                </option>
+
+                <option value="Material"
+                    {% if type_filter == 'Material' %}selected{% endif %}>
+                    Material
+                </option>
+
+                <option value="Other"
+                    {% if type_filter == 'Other' %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+            <!-- Search Button -->
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+            <!-- Clear Button -->
+            <a href="{{ url_for('employee.gate_passes') }}"
+               class="clear-btn">
+                Clear
+            </a>
+
+        </form>
+
+    </section>
+
+    <!-- Available Gate Passes -->
+
+    <section class="available-gate-passes">
+
+        <h2>Available Gate Passes</h2>
+
+        <div class="gate-pass-grid">
+
+            {% for gate_pass in gate_passes %}
+
+            <div class="gate-pass-card">
+
+                <h3>{{ gate_pass.pass_name }}</h3>
+
+                <p>
+                    <strong>Pass Type:</strong>
+                    {{ gate_pass.pass_type }}
+                </p>
+
+                <p>
+                    <strong>Validity:</strong>
+                    {{ gate_pass.validity_hours }} hours
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    <span class="status-badge status-active">
+                        {{ gate_pass.status }}
+                    </span>
+                </p>
+
+                <!-- Apply Now Button -->
+                <a
+                    href="{{ url_for('employee.apply_gate_pass',
+                                     gate_pass_id=gate_pass.id) }}"
+                    class="apply-gate-pass-btn"
+                >
+                    Apply Now
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <div class="no-gate-passes">
+                <p>No available gate passes found.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

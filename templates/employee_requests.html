@@ -1,0 +1,82 @@
+{% extends "employee_base.html" %}
+
+{% block title %}My Requests{% endblock %}
+
+{% block content %}
+
+<div id="employee-requests-page" class="employee-dashboard">
+
+    <h1>My Requests</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <p>View the status and details of your submitted gate pass requests.</p>
+
+    <section class="available-gate-passes">
+
+        <h2>Submitted Requests</h2>
+
+        {% if requests %}
+
+        <div class="table-container">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Gate Pass Name</th>
+                        <th>Pass Type</th>
+                        <th>Request Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in requests %}
+
+                    <tr>
+                        <td>{{ item.request_id }}</td>
+
+                        <td>{{ item.gate_pass_name }}</td>
+
+                        <td>{{ item.pass_type }}</td>
+
+                        <td>{{ item.request_date }}</td>
+
+                        <td>{{ item.request_reason }}</td>
+
+                        <td>
+                            <span class="status-badge status-{{ item.status_class }}">
+                                {{ item.status_label }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-gate-passes">
+            <p>You have not submitted any gate pass requests yet.</p>
+
+            <a href="{{ url_for('employee.gate_passes') }}">
+                Browse Available Gate Passes
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

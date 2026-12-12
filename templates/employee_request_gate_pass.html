@@ -1,0 +1,77 @@
+{% extends "employee_base.html" %}
+
+{% block title %}Apply for Gate Pass{% endblock %}
+
+{% block content %}
+
+<div class="employee-dashboard">
+
+    <h1>Apply for Gate Pass</h1>
+
+    <p>Welcome, {{ name }}!</p>
+
+    <div class="request-form-card">
+
+        <h2>Gate Pass Details</h2>
+
+        <div class="selected-gate-pass">
+
+            <h3>{{ gate_pass.pass_name }}</h3>
+
+            <p>
+                <strong>Pass Type:</strong>
+                {{ gate_pass.pass_type }}
+            </p>
+
+            <p>
+                <strong>Validity:</strong>
+                {{ gate_pass.validity_hours }} hours
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ gate_pass.status }}
+            </p>
+
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('employee.apply_gate_pass',
+                                 gate_pass_id=gate_pass.id) }}">
+
+            <div class="form-group">
+
+                <label for="request_reason">
+                    Reason for Gate Pass Request
+                </label>
+
+                <textarea
+                    id="request_reason"
+                    name="request_reason"
+                    rows="5"
+                    maxlength="500"
+                    placeholder="Enter your reason for requesting this gate pass..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="apply-gate-pass-btn">
+                    Submit Request
+                </button>
+
+                <a href="{{ url_for('employee.gate_passes') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

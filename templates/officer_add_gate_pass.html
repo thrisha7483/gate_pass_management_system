@@ -1,0 +1,101 @@
+{% extends "officer_base.html" %}
+
+{% block title %}Add Gate Pass{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/officer_add_gate_pass.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div id="add-gate-pass-page" class="add-gate-pass-page">
+
+    <header class="form-header">
+        <h1 id="add-gate-pass-title">Add Gate Pass</h1>
+        <p id="add-gate-pass-subtitle">Create a new gate pass definition</p>
+    </header>
+
+    <div class="form-card">
+
+        <h2 id="gate-pass-details-title">Gate Pass Details</h2>
+        <p id="gate-pass-details-subtitle">Enter the gate pass information</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form id="add-gate-pass-form"
+              method="POST"
+              action="{{ url_for('officer.add_gate_pass') }}"
+              novalidate>
+
+            <div class="form-group">
+                <label for="pass_name">Pass Name</label>
+                <input type="text"
+                       id="pass_name"
+                       name="pass_name"
+                       placeholder="Enter pass name"
+                       value="{{ request.form.get('pass_name', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="pass_type">Pass Type</label>
+                <select id="pass_type" name="pass_type">
+                    <option value="">Select pass type</option>
+                    {% for pass_type in ['Temporary', 'Permanent', 'Visitor Escort', 'Material', 'Other'] %}
+                        <option value="{{ pass_type }}"
+                            {% if request.form.get('pass_type') == pass_type %}selected{% endif %}>
+                            {{ pass_type }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="validity_hours">Validity Hours</label>
+                <input type="number"
+                       id="validity_hours"
+                       name="validity_hours"
+                       placeholder="e.g. 8"
+                       min="1"
+                       value="{{ request.form.get('validity_hours', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">Select status</option>
+                    {% for status in ['Active', 'Inactive'] %}
+                        <option value="{{ status }}"
+                            {% if request.form.get('status') == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="add-gate-pass-submit-btn"
+                        class="btn-submit">
+                    Add Gate Pass
+                </button>
+
+                <a href="{{ url_for('officer.gate_passes') }}"
+                   id="add-gate-pass-cancel-btn"
+                   class="btn-cancel">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}
